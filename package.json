@@ -1,0 +1,33 @@
+{
+  "name": "funk",
+  "version": "1.0.0",
+  "description": "A small statically checked programming language that compiles to JavaScript.",
+  "type": "module",
+  "main": "src/compiler.js",
+  "bin": {
+    "funk": "src/funk.js"
+  },
+  "scripts": {
+    "test": "node --test --experimental-test-coverage test/*.test.js",
+    "parse": "node src/funk.js parse",
+    "analyze": "node src/funk.js analyze",
+    "optimize": "node src/funk.js optimize",
+    "generate": "node src/funk.js generate"
+  },
+  "keywords": [
+    "compiler",
+    "language",
+    "automata",
+    "javascript"
+  ],
+  "author": "James McCrystal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jamesmccrystal/funk.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

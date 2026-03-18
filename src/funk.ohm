@@ -1,0 +1,70 @@
+Funk {
+  Program = TopLevel*
+  TopLevel = StructDecl | FunctionDecl | Statement
+  StructDecl = "riff" ident "{" FieldDecl* "}"
+  FieldDecl = ident ":" Type ";"
+  FunctionDecl = "groove" ident "(" Params? ")" "->" Type Block
+  Params = Param ("," Param)*
+  Param = ident ":" Type
+  Block = "{" Statement* "}"
+  Statement
+    = VarDecl
+    | Assignment
+    | IfStmt
+    | WhileStmt
+    | ForStmt
+    | ReturnStmt
+    | BreakStmt
+    | ExprStmt
+  VarDecl = ("let" | "locked") ident ":" Type ("=" Exp)? ";"
+  Assignment = Postfix "=" Exp ";"
+  IfStmt = "if" Exp Block ("else" Block)?
+  WhileStmt = "while" Exp Block
+  ForStmt = "for" ident "in" Exp Block
+  ReturnStmt = "return" Exp? ";"
+  BreakStmt = "break" ";"
+  ExprStmt = Exp ";"
+  Type
+    = "[" Type "]"
+    | "maybe" Type
+    | "number"
+    | "boolean"
+    | "string"
+    | "void"
+    | ident
+  Exp = OrExp
+  OrExp = OrExp "or" AndExp --or | AndExp
+  AndExp = AndExp "and" EqualityExp --and | EqualityExp
+  EqualityExp = EqualityExp ("==" | "!=") RelExp --compare | RelExp
+  RelExp = RelExp ("<=" | "<" | ">=" | ">") AddExp --compare | AddExp
+  AddExp = AddExp ("+" | "-") MulExp --add | MulExp
+  MulExp = MulExp ("*" | "/" | "%") UnaryExp --multiply | UnaryExp
+  UnaryExp = ("-" | "not") UnaryExp --unary | Postfix
+  Postfix = Primary PostfixOp*
+  PostfixOp = "(" Args? ")" | "." ident | "[" Exp "]"
+  Primary
+    = number
+    | string
+    | "true"
+    | "false"
+    | "none"
+    | "some" "(" Exp ")"
+    | "[" Args? "]"
+    | "new" ident "{" FieldInitList? "}"
+    | ident
+    | "(" Exp ")"
+  Args = Exp ("," Exp)*
+  FieldInitList = FieldInit ("," FieldInit)*
+  FieldInit = ident ":" Exp
+  ident = ~keyword letter alnum*
+  number = digit+ ("." digit+)?
+  string = "\\"" (~"\\"" any)* "\\""
+  keyword
+    = "and" | "break" | "boolean" | "else" | "false" | "for" | "groove"
+    | "if" | "in" | "let" | "locked" | "maybe" | "new" | "none"
+    | "not" | "number" | "or" | "return" | "riff" | "some"
+    | "string" | "true" | "void" | "while"
+  space += comment
+  comment = "//" (~"\\n" any)* "\\n" | "/*" (~"*/" any)* "*/"
+}
+
