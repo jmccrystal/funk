@@ -24,10 +24,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jamesmccrystal/funk.git"
+    "url": "https://github.com/jmccrystal/funk.git"
   },
   "engines": {
     "node": ">=20"
   }
 }
-
