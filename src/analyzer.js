@@ -67,8 +67,7 @@ class Analyzer {
       kind: "Struct",
       name: statement.name,
       type: structType(statement.name),
-      fields: new Map(),
-      declaration: statement
+      fields: new Map()
     };
     this.define(statement.name, entity);
     this.structs.set(statement.name, entity);
@@ -83,8 +82,7 @@ class Analyzer {
     const entity = {
       kind: "Function",
       name: statement.name,
-      type: functionType(paramTypes, statement.returnType),
-      declaration: statement
+      type: functionType(paramTypes, statement.returnType)
     };
     statement.entity = entity;
     this.define(statement.name, entity);
