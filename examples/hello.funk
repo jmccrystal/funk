@@ -1,0 +1,6 @@
+groove main() -> void {
+  play("Funk is on the one.");
+}
+
+main();
+

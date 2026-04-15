@@ -1,0 +1,12 @@
+groove math() -> number {
+  let folded: number = 2 + 3 * 4;
+  let stillLive: boolean = true and folded > 10;
+  if stillLive {
+    return folded;
+  } else {
+    return 0;
+  }
+}
+
+math();
+

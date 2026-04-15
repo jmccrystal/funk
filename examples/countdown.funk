@@ -1,0 +1,13 @@
+groove countDown(start: number) -> void {
+  let count: number = start;
+  while count > 0 {
+    if count == 2 {
+      play("breakdown");
+    }
+    count = count - 1;
+  }
+  play("drop");
+}
+
+countDown(4);
+

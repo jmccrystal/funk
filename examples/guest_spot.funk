@@ -1,0 +1,25 @@
+riff Song {
+  title: string;
+  guest: maybe string;
+}
+
+groove hasGuest(song: Song) -> boolean {
+  return song.guest != none;
+}
+
+groove describe(song: Song) -> void {
+  play(song.title);
+  if hasGuest(song) {
+    play("guest spot included");
+  } else {
+    play("solo groove");
+  }
+}
+
+let song: Song = new Song {
+  title: "Atomic Dog",
+  guest: none
+};
+
+describe(song);
+

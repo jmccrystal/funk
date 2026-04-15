@@ -1,0 +1,22 @@
+riff Record {
+  name: string;
+  rating: number;
+}
+
+groove best(records: [Record]) -> Record {
+  let winner: Record = records[0];
+  for record in records {
+    if record.rating > winner.rating {
+      winner = record;
+    }
+  }
+  return winner;
+}
+
+let crate: [Record] = [
+  new Record { name: "Mothership Connection", rating: 10 },
+  new Record { name: "Head Hunters", rating: 9 }
+];
+
+best(crate);
+

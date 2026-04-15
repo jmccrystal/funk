@@ -1,0 +1,27 @@
+riff Track {
+  title: string;
+  artist: string;
+  beats: [number];
+}
+
+groove total(beats: [number]) -> number {
+  let sum: number = 0;
+  for beat in beats {
+    sum = sum + beat;
+  }
+  return sum;
+}
+
+groove announce(track: Track) -> void {
+  play(track.artist + " - " + track.title);
+}
+
+let opener: Track = new Track {
+  title: "Flashlight",
+  artist: "Parliament",
+  beats: [1, 2, 3, 4]
+};
+
+announce(opener);
+total(opener.beats);
+
