@@ -52,3 +52,45 @@ test("parser reports syntax errors", () => {
   assert.throws(() => parse('"no end'), /Unterminated string/);
   assert.throws(() => parse("@"), /Unexpected character/);
 });
+
+test("parser handles comments, escapes, and remaining statements", () => {
+  const source = `
+    // line comments should disappear
+    /*
+      block comments should too
+    */
+    groove noisy() -> void {
+      let words: string = "hi\\nthere";
+      let tab: string = "a\\tb";
+      let quote: string = "say \\"hey\\"";
+      let ready: boolean = true or false;
+      while ready {
+        {
+          break;
+        }
+      }
+      return;
+    }
+  `;
+
+  const ast = parse(source);
+
+  assert.equal(ast.statements[0].returnType.name, "void");
+  assert.equal(ast.statements[0].body.statements[0].initializer.value, "hi\nthere");
+  assert.equal(ast.statements[0].body.statements[3].initializer.op, "or");
+  assert.equal(ast.statements[0].body.statements[4].body.statements[0].kind, "BlockStatement");
+});
+
+test("parser reports more incomplete syntax", () => {
+  assert.throws(() => parse("/* nope"), /Unterminated block comment/);
+  assert.throws(() => parse('"line\nbreak"'), /Unterminated string/);
+  assert.throws(() => parse("let x: number = ;"), /Expected expression/);
+  assert.throws(() => parse("groove 7() -> void {}"), /Expected groove name/);
+  assert.throws(() => parse("let x: ;"), /Expected type/);
+});
+
+test("parser handles decimal numbers", () => {
+  const ast = parse("let tempo: number = 98.6;");
+
+  assert.equal(ast.statements[0].initializer.value, 98.6);
+});

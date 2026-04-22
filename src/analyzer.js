@@ -174,6 +174,9 @@ class Analyzer {
     if (statement.type.kind === "VoidType") {
       this.fail("Variables cannot have type void.");
     }
+    if (!statement.mutable && !statement.initializer) {
+      this.fail("Locked variables need an initializer.");
+    }
     if (statement.initializer) {
       this.analyzeExpression(statement.initializer, statement.type);
       this.checkAssignable(statement.initializer.type, statement.type);
@@ -313,11 +316,7 @@ class Analyzer {
     }
 
     if (!baseType) {
-      if (expectedType && expectedType.kind === "ArrayType") {
-        expression.type = expectedType;
-      } else {
-        expression.type = arrayType(anyType);
-      }
+      expression.type = arrayType(anyType);
     } else {
       expression.type = arrayType(baseType);
     }

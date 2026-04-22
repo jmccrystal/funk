@@ -127,9 +127,6 @@ export function canAssign(source, target) {
   if (source.kind === "NoneType" && target.kind === "OptionalType") {
     return true;
   }
-  if (source.kind === "AnyType" || target.kind === "AnyType") {
-    return true;
-  }
   return sameType(source, target);
 }
 
