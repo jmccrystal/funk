@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" role="img" aria-labelledby="title desc">
+  <title id="title">Funk logo</title>
+  <desc id="desc">A record-shaped logo with the word Funk.</desc>
+  <defs>
+    <linearGradient id="sunset" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffcf57" />
+      <stop offset="0.5" stop-color="#f26b38" />
+      <stop offset="1" stop-color="#1b5e4b" />
+    </linearGradient>
+  </defs>
+  <rect width="520" height="220" rx="34" fill="#18130d" />
+  <circle cx="124" cy="110" r="78" fill="url(#sunset)" />
+  <circle cx="124" cy="110" r="53" fill="#18130d" opacity="0.86" />
+  <circle cx="124" cy="110" r="16" fill="#ffcf57" />
+  <path d="M71 114c31-14 71-14 106 0" fill="none" stroke="#fff2ce" stroke-width="5" stroke-linecap="round" opacity="0.75" />
+  <path d="M77 137c28-10 62-10 94 0" fill="none" stroke="#fff2ce" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+  <text x="225" y="129" fill="#fff2ce" font-family="Cooper Black, Georgia, serif" font-size="82" letter-spacing="1">Funk</text>
+  <text x="232" y="162" fill="#ffcf57" font-family="Trebuchet MS, Verdana, sans-serif" font-size="21" letter-spacing="5">COMPILE ON THE ONE</text>
+</svg>
+
