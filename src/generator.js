@@ -95,7 +95,6 @@ class Generator {
     if (statement.kind === "BlockStatement") {
       return this.generateBlock(statement);
     }
-    return "";
   }
 
   generateFunctionDeclaration(statement) {
@@ -256,7 +255,6 @@ class Generator {
         "]"
       );
     }
-    return "";
   }
 
   generateArrayExpression(expression) {

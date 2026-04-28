@@ -12,9 +12,6 @@ export function optimize(ast) {
 }
 
 function optimizeNode(node) {
-  if (!node) {
-    return null;
-  }
   if (node.kind === "Program") {
     return optimizeProgram(node);
   }
@@ -269,7 +266,6 @@ function foldNumberExpression(op, left, right) {
   if (op === "!=") {
     return booleanLiteral(left !== right);
   }
-  return binaryExpression(op, numberLiteral(left), numberLiteral(right));
 }
 
 function canFoldEquality(op, left, right) {

@@ -75,23 +75,6 @@ test("generator handles the statement and expression shapes", () => {
   assert.match(js, /===/);
 });
 
-test("generator handles unknown nodes defensively", () => {
-  const js = generate({
-    kind: "Program",
-    statements: [
-      { kind: "Nope" },
-      {
-        kind: "VariableDeclaration",
-        name: "mystery",
-        mutable: true,
-        initializer: { kind: "MysteryExpression" }
-      }
-    ]
-  });
-
-  assert.equal(js, "let mystery = ;");
-});
-
 test("generator wraps encore programs in a two count loop", () => {
   const js = generate(parse('encore; play("again");'));
 

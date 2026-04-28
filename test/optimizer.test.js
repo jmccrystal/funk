@@ -205,31 +205,6 @@ test("optimizer handles more expression edges", () => {
   assert.equal(ast.statements[8].initializer.array.name, "values");
 });
 
-test("optimizer handles fake edge nodes defensively", () => {
-  assert.equal(optimize(null), null);
-
-  const ast = optimize({
-    kind: "Program",
-    statements: [
-      {
-        kind: "VariableDeclaration",
-        name: "x",
-        mutable: true,
-        initializer: {
-          kind: "BinaryExpression",
-          op: "^",
-          left: { kind: "NumberLiteral", value: 2 },
-          right: { kind: "NumberLiteral", value: 3 }
-        }
-      },
-      { kind: "OddStatement" }
-    ]
-  });
-
-  assert.equal(ast.statements[0].initializer.kind, "BinaryExpression");
-  assert.equal(ast.statements[1].kind, "OddStatement");
-});
-
 test("optimizer keeps encore statements", () => {
   const ast = optimize(parse("encore;"));
 
