@@ -19,6 +19,10 @@ test("compiler can stop at every stage", () => {
   assert.match(compile(source), /console\.log/);
 });
 
+test("compiler supports syntax as a parse alias", () => {
+  assert.equal(compile("let x: number = 1;", "syntax").kind, "Program");
+});
+
 test("compiler rejects unknown stages", () => {
   assert.throws(() => compile("", "dance"), /Unknown compiler stage/);
 });

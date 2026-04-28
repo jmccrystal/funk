@@ -8,7 +8,9 @@ async function main() {
   const file = process.argv[3];
 
   if (!stage || !file) {
-    console.error("Usage: node src/funk.js <parse|analyze|optimize|generate> <file>");
+    console.error(
+      "Usage: node src/funk.js <syntax|parse|analyze|optimize|generate> <file>"
+    );
     process.exit(1);
   }
 
@@ -29,4 +31,3 @@ async function main() {
 if (import.meta.url === "file://" + process.argv[1]) {
   main();
 }
-

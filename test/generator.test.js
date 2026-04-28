@@ -91,3 +91,41 @@ test("generator handles unknown nodes defensively", () => {
 
   assert.equal(js, "let mystery = ;");
 });
+
+test("generator wraps encore programs in a two count loop", () => {
+  const js = generate(parse('encore; play("again");'));
+
+  assert.match(js, /for \(let encore = 0; encore < 2; encore \+= 1\)/);
+  assert.match(js, /console\.log\("again"\);/);
+});
+
+test("generator keeps normal programs unwrapped", () => {
+  const js = generate(parse('play("once");'));
+
+  assert.doesNotMatch(js, /let encore = 0/);
+});
+
+test("generator emits empty encore programs", () => {
+  const js = generate(parse("encore;"));
+
+  assert.equal(js, "for (let encore = 0; encore < 2; encore += 1) {\n}");
+});
+
+test("generator emits struct fields with type descriptions", () => {
+  const js = generate(
+    parse(`
+      riff MaybeTrack {
+        title: string;
+        guests: [maybe string];
+      }
+    `)
+  );
+
+  assert.match(js, /guests: \[maybe string\]/);
+});
+
+test("generator emits nested blocks", () => {
+  const js = generate(parse('{ { play("deep"); } }'));
+
+  assert.match(js, /\{\n  \{\n    console\.log\("deep"\);/);
+});

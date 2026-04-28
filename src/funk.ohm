@@ -1,6 +1,6 @@
 Funk {
   Program = TopLevel*
-  TopLevel = StructDecl | FunctionDecl | Statement
+  TopLevel = StructDecl | FunctionDecl | EncoreStmt | Statement
   StructDecl = "riff" ident "{" FieldDecl* "}"
   FieldDecl = ident ":" Type ";"
   FunctionDecl = "groove" ident "(" Params? ")" "->" Type Block
@@ -23,6 +23,7 @@ Funk {
   ForStmt = "for" ident "in" Exp Block
   ReturnStmt = "return" Exp? ";"
   BreakStmt = "break" ";"
+  EncoreStmt = "encore" ";"
   ExprStmt = Exp ";"
   Type
     = "[" Type "]"
@@ -60,11 +61,10 @@ Funk {
   number = digit+ ("." digit+)?
   string = "\\"" (~"\\"" any)* "\\""
   keyword
-    = "and" | "break" | "boolean" | "else" | "false" | "for" | "groove"
+    = "and" | "break" | "boolean" | "else" | "encore" | "false" | "for" | "groove"
     | "if" | "in" | "let" | "locked" | "maybe" | "new" | "none"
     | "not" | "number" | "or" | "return" | "riff" | "some"
     | "string" | "true" | "void" | "while"
   space += comment
   comment = "//" (~"\\n" any)* "\\n" | "/*" (~"*/" any)* "*/"
 }
-

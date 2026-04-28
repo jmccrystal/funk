@@ -76,9 +76,15 @@ test("parser handles comments, escapes, and remaining statements", () => {
   const ast = parse(source);
 
   assert.equal(ast.statements[0].returnType.name, "void");
-  assert.equal(ast.statements[0].body.statements[0].initializer.value, "hi\nthere");
+  assert.equal(
+    ast.statements[0].body.statements[0].initializer.value,
+    "hi\nthere"
+  );
   assert.equal(ast.statements[0].body.statements[3].initializer.op, "or");
-  assert.equal(ast.statements[0].body.statements[4].body.statements[0].kind, "BlockStatement");
+  assert.equal(
+    ast.statements[0].body.statements[4].body.statements[0].kind,
+    "BlockStatement"
+  );
 });
 
 test("parser reports more incomplete syntax", () => {
@@ -93,4 +99,34 @@ test("parser handles decimal numbers", () => {
   const ast = parse("let tempo: number = 98.6;");
 
   assert.equal(ast.statements[0].initializer.value, 98.6);
+});
+
+test("parser handles encore as a statement", () => {
+  const ast = parse("encore;");
+
+  assert.equal(ast.statements[0].kind, "EncoreStatement");
+});
+
+test("parser handles encore inside a block", () => {
+  const ast = parse("groove again() -> void { encore; }");
+
+  assert.equal(ast.statements[0].body.statements[0].kind, "EncoreStatement");
+});
+
+test("parser handles multi argument calls", () => {
+  const ast = parse("mix(1, 2, 3);");
+
+  assert.equal(ast.statements[0].expression.args.length, 3);
+});
+
+test("parser handles chained postfix expressions", () => {
+  const ast = parse("crate[0].name.length();");
+
+  assert.equal(ast.statements[0].expression.kind, "CallExpression");
+});
+
+test("parser keeps locked declarations without initializer as syntax", () => {
+  const ast = parse("locked tempo: number;");
+
+  assert.equal(ast.statements[0].mutable, false);
 });

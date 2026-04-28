@@ -229,3 +229,40 @@ test("optimizer handles fake edge nodes defensively", () => {
   assert.equal(ast.statements[0].initializer.kind, "BinaryExpression");
   assert.equal(ast.statements[1].kind, "OddStatement");
 });
+
+test("optimizer keeps encore statements", () => {
+  const ast = optimize(parse("encore;"));
+
+  assert.equal(ast.statements[0].kind, "EncoreStatement");
+});
+
+test("optimizer folds string equality", () => {
+  const ast = optimize(parse('let same: boolean = "funk" == "funk";'));
+
+  assert.equal(ast.statements[0].initializer.value, true);
+});
+
+test("optimizer folds boolean equality", () => {
+  const ast = optimize(parse("let same: boolean = true != false;"));
+
+  assert.equal(ast.statements[0].initializer.value, true);
+});
+
+test("optimizer folds nested arithmetic", () => {
+  const ast = optimize(parse("let value: number = (1 + 2) * (3 + 4);"));
+
+  assert.equal(ast.statements[0].initializer.value, 21);
+});
+
+test("optimizer removes statements after break", () => {
+  const ast = optimize(
+    parse(`
+      while keepGoing {
+        break;
+        play("not reachable");
+      }
+    `)
+  );
+
+  assert.equal(ast.statements[0].body.statements.length, 1);
+});

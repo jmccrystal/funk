@@ -12,13 +12,36 @@ class Generator {
 
   generateProgram(program) {
     const lines = [];
+    let shouldEncore = false;
     for (const statement of program.statements) {
-      const generated = this.generateTopLevel(statement);
-      if (generated.length > 0) {
-        lines.push(generated);
+      if (statement.kind === "EncoreStatement") {
+        shouldEncore = true;
+      } else {
+        const generated = this.generateTopLevel(statement);
+        if (generated.length > 0) {
+          lines.push(generated);
+        }
       }
     }
-    return lines.join("\n\n");
+    const generatedProgram = lines.join("\n\n");
+    if (shouldEncore) {
+      return this.wrapEncore(generatedProgram);
+    }
+    return generatedProgram;
+  }
+
+  wrapEncore(generatedProgram) {
+    const lines = ["for (let encore = 0; encore < 2; encore += 1) {"];
+    this.indentLevel += 1;
+    if (generatedProgram.length > 0) {
+      const programLines = generatedProgram.split("\n");
+      for (const line of programLines) {
+        lines.push(this.line(line));
+      }
+    }
+    this.indentLevel -= 1;
+    lines.push("}");
+    return lines.join("\n");
   }
 
   generateTopLevel(statement) {
@@ -44,7 +67,12 @@ class Generator {
       return this.generateVariableDeclaration(statement);
     }
     if (statement.kind === "AssignmentStatement") {
-      return this.line(this.generateExpression(statement.target) + " = " + this.generateExpression(statement.source) + ";");
+      return this.line(
+        this.generateExpression(statement.target) +
+          " = " +
+          this.generateExpression(statement.source) +
+          ";"
+      );
     }
     if (statement.kind === "IfStatement") {
       return this.generateIfStatement(statement);
@@ -104,7 +132,9 @@ class Generator {
   }
 
   generateIfStatement(statement) {
-    const lines = [this.line("if (" + this.generateExpression(statement.test) + ") {")];
+    const lines = [
+      this.line("if (" + this.generateExpression(statement.test) + ") {")
+    ];
     this.indentLevel += 1;
     for (const bodyStatement of statement.consequent.statements) {
       lines.push(this.generateStatement(bodyStatement));
@@ -125,7 +155,9 @@ class Generator {
   }
 
   generateWhileStatement(statement) {
-    const lines = [this.line("while (" + this.generateExpression(statement.test) + ") {")];
+    const lines = [
+      this.line("while (" + this.generateExpression(statement.test) + ") {")
+    ];
     this.indentLevel += 1;
     for (const bodyStatement of statement.body.statements) {
       lines.push(this.generateStatement(bodyStatement));
@@ -136,7 +168,15 @@ class Generator {
   }
 
   generateForStatement(statement) {
-    const lines = [this.line("for (const " + statement.iterator + " of " + this.generateExpression(statement.source) + ") {")];
+    const lines = [
+      this.line(
+        "for (const " +
+          statement.iterator +
+          " of " +
+          this.generateExpression(statement.source) +
+          ") {"
+      )
+    ];
     this.indentLevel += 1;
     for (const bodyStatement of statement.body.statements) {
       lines.push(this.generateStatement(bodyStatement));
@@ -148,7 +188,9 @@ class Generator {
 
   generateReturnStatement(statement) {
     if (statement.expression) {
-      return this.line("return " + this.generateExpression(statement.expression) + ";");
+      return this.line(
+        "return " + this.generateExpression(statement.expression) + ";"
+      );
     }
     return this.line("return;");
   }
@@ -202,10 +244,17 @@ class Generator {
       return this.generateCallExpression(expression);
     }
     if (expression.kind === "FieldExpression") {
-      return this.generateExpression(expression.object) + "." + expression.field;
+      return (
+        this.generateExpression(expression.object) + "." + expression.field
+      );
     }
     if (expression.kind === "IndexExpression") {
-      return this.generateExpression(expression.array) + "[" + this.generateExpression(expression.index) + "]";
+      return (
+        this.generateExpression(expression.array) +
+        "[" +
+        this.generateExpression(expression.index) +
+        "]"
+      );
     }
     return "";
   }
@@ -244,7 +293,15 @@ class Generator {
     } else if (op === "!=") {
       op = "!==";
     }
-    return "(" + this.generateExpression(expression.left) + " " + op + " " + this.generateExpression(expression.right) + ")";
+    return (
+      "(" +
+      this.generateExpression(expression.left) +
+      " " +
+      op +
+      " " +
+      this.generateExpression(expression.right) +
+      ")"
+    );
   }
 
   generateCallExpression(expression) {
@@ -252,7 +309,9 @@ class Generator {
     for (const arg of expression.args) {
       args.push(this.generateExpression(arg));
     }
-    return this.generateExpression(expression.callee) + "(" + args.join(", ") + ")";
+    return (
+      this.generateExpression(expression.callee) + "(" + args.join(", ") + ")"
+    );
   }
 
   line(text) {

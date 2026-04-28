@@ -43,6 +43,7 @@ const keywords = new Set([
   "break",
   "boolean",
   "else",
+  "encore",
   "false",
   "for",
   "groove",
@@ -78,6 +79,8 @@ class Parser {
         statements.push(this.parseStructDeclaration());
       } else if (this.check("groove")) {
         statements.push(this.parseFunctionDeclaration());
+      } else if (this.check("encore")) {
+        statements.push(this.parseEncoreStatement());
       } else {
         statements.push(this.parseStatement());
       }
@@ -150,6 +153,9 @@ class Parser {
     if (this.check("break")) {
       return this.parseBreakStatement();
     }
+    if (this.check("encore")) {
+      return this.parseEncoreStatement();
+    }
     if (this.check("{")) {
       return this.parseBlock();
     }
@@ -213,6 +219,12 @@ class Parser {
     this.consume("break", "Expected break.");
     this.consume(";", "Expected ; after break.");
     return breakStatement();
+  }
+
+  parseEncoreStatement() {
+    this.consume("encore", "Expected encore.");
+    this.consume(";", "Expected ; after encore.");
+    return { kind: "EncoreStatement" };
   }
 
   parseAssignmentOrExpressionStatement() {
@@ -281,7 +293,12 @@ class Parser {
 
   parseComparison() {
     let expression = this.parseAddition();
-    while (this.check("<") || this.check("<=") || this.check(">") || this.check(">=")) {
+    while (
+      this.check("<") ||
+      this.check("<=") ||
+      this.check(">") ||
+      this.check(">=")
+    ) {
       const op = this.advance().value;
       expression = binaryExpression(op, expression, this.parseAddition());
     }
@@ -449,7 +466,9 @@ class Parser {
 
   error(message) {
     const token = this.peek();
-    return new SyntaxError(message + " Line " + token.line + ", column " + token.column + ".");
+    return new SyntaxError(
+      message + " Line " + token.line + ", column " + token.column + "."
+    );
   }
 }
 
@@ -558,7 +577,9 @@ function scanString(source, current, line, column) {
 
   while (current < source.length && source[current] !== '"') {
     if (source[current] === "\n") {
-      throw new SyntaxError("Unterminated string. Line " + line + ", column " + column + ".");
+      throw new SyntaxError(
+        "Unterminated string. Line " + line + ", column " + column + "."
+      );
     }
     if (source[current] === "\\" && current + 1 < source.length) {
       const escaped = source[current + 1];
@@ -579,7 +600,9 @@ function scanString(source, current, line, column) {
   }
 
   if (current >= source.length) {
-    throw new SyntaxError("Unterminated string. Line " + line + ", column " + column + ".");
+    throw new SyntaxError(
+      "Unterminated string. Line " + line + ", column " + column + "."
+    );
   }
 
   current += 1;
@@ -632,7 +655,15 @@ function scanSymbol(source, current, line, column) {
     };
   }
 
-  throw new SyntaxError("Unexpected character " + character + ". Line " + line + ", column " + column + ".");
+  throw new SyntaxError(
+    "Unexpected character " +
+      character +
+      ". Line " +
+      line +
+      ", column " +
+      column +
+      "."
+  );
 }
 
 function isDigit(character) {

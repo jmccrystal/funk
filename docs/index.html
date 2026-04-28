@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Funk Language</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="hero">
       <nav class="nav">
-        <img src="logo.svg" alt="Funk logo">
+        <img src="logo.svg" alt="Funk logo" />
         <a href="https://github.com/jmccrystal/funk">GitHub Repo</a>
       </nav>
       <section class="hero-grid">
@@ -17,8 +17,10 @@
           <p class="eyebrow">CMSI 3802 Compiler Project</p>
           <h1>Funk keeps programs on beat.</h1>
           <p class="lede">
-            Funk is a small statically checked language that compiles to JavaScript. It uses music words where they fit, like
-            <code>groove</code> for functions and <code>riff</code> for records, but the main goal is still clarity.
+            Funk is a small statically checked language that compiles to
+            JavaScript. It uses music words where they fit, like
+            <code>groove</code> for functions and <code>riff</code> for records,
+            but the main goal is still clarity.
           </p>
         </div>
         <div class="record" aria-hidden="true">
@@ -31,27 +33,43 @@
       <section class="panel story">
         <h2>The Story</h2>
         <p>
-          Funk started from the idea that a beginner-friendly language can still have useful static checks. It should catch
-          off-key mistakes before the program runs, especially bad names, wrong types, broken function calls, and unsafe field
-          access.
+          Funk started from the idea that a beginner-friendly language can still
+          have useful static checks. It should catch off-key mistakes before the
+          program runs, especially bad names, wrong types, broken function
+          calls, and unsafe field access.
         </p>
         <p>
-          The language is intentionally small. It has enough features to write real examples, but the compiler is still readable:
-          parse the source, analyze it, optimize it a little, and generate JavaScript.
+          The language is intentionally small. It has enough features to write
+          real examples, but the compiler is still readable: parse the source,
+          analyze it, optimize it a little, and generate JavaScript.
         </p>
         <p>
-          The vibe is record-store poster more than spaceship dashboard. A few silly words make it memorable, while the compiler
-          still behaves like a normal course project.
+          The vibe is record-store poster more than spaceship dashboard. A few
+          silly words make it memorable, while the compiler still behaves like a
+          normal course project.
         </p>
       </section>
 
       <section class="panel features">
         <h2>What Funk Checks</h2>
         <div class="feature-grid">
-          <p>Static types for numbers, booleans, strings, arrays, optionals, and riffs.</p>
-          <p>Scope checks so undeclared names and same-scope redeclarations are caught.</p>
+          <p>
+            Static types for numbers, booleans, strings, arrays, optionals, and
+            riffs.
+          </p>
+          <p>
+            Scope checks so undeclared names and same-scope redeclarations are
+            caught.
+          </p>
           <p>Function calls must match their groove signatures.</p>
-          <p>Returns, breaks, array indexing, and field access are checked before generation.</p>
+          <p>
+            Returns, breaks, array indexing, and field access are checked before
+            generation.
+          </p>
+          <p>
+            The <code>encore;</code> easter egg wraps generated code so the
+            whole program runs twice.
+          </p>
         </div>
       </section>
 
@@ -108,16 +126,34 @@ groove hasGuest(song: Song) -> boolean {
   play("drop");
 }</code></pre>
         </article>
+        <article>
+          <h3>Encore</h3>
+          <pre><code>encore;
+
+groove shout() -> void {
+  play("one more time");
+}
+
+shout();</code></pre>
+        </article>
       </section>
 
       <section class="panel bio">
         <h2>Developer</h2>
         <p>
-          James McCrystal built Funk as a compiler project for Languages and Automata II. The fun part was making the language
-          small enough to finish, but checked enough to feel like a real compiler.
+          James McCrystal built Funk as a compiler project for Languages and
+          Automata II. The fun part was making the language small enough to
+          finish, but checked enough to feel like a real compiler.
+        </p>
+        <p>
+          To deploy this page after pushing, set GitHub Pages to serve the
+          <code>docs</code> folder from the <code>main</code> branch. The
+          intended URL is
+          <a href="https://jmccrystal.github.io/funk/"
+            >jmccrystal.github.io/funk</a
+          >.
         </p>
       </section>
     </main>
   </body>
 </html>
-

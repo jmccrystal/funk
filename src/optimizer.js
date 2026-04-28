@@ -79,7 +79,10 @@ function optimizeBlock(node) {
       const optimized = optimizeNode(statement);
       if (optimized) {
         statements.push(optimized);
-        if (optimized.kind === "ReturnStatement" || optimized.kind === "BreakStatement") {
+        if (
+          optimized.kind === "ReturnStatement" ||
+          optimized.kind === "BreakStatement"
+        ) {
           reachable = false;
         }
       }
@@ -181,7 +184,11 @@ function optimizeBinaryExpression(expression) {
   if (left.kind === "NumberLiteral" && right.kind === "NumberLiteral") {
     return foldNumberExpression(expression.op, left.value, right.value);
   }
-  if (expression.op === "+" && left.kind === "StringLiteral" && right.kind === "StringLiteral") {
+  if (
+    expression.op === "+" &&
+    left.kind === "StringLiteral" &&
+    right.kind === "StringLiteral"
+  ) {
     return stringLiteral(left.value + right.value);
   }
   if (canFoldEquality(expression.op, left, right)) {

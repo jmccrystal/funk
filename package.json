@@ -2,6 +2,7 @@
   "name": "funk",
   "version": "1.0.0",
   "description": "A small statically checked programming language that compiles to JavaScript.",
+  "homepage": "https://jmccrystal.github.io/funk/",
   "type": "module",
   "main": "src/compiler.js",
   "bin": {
@@ -9,6 +10,7 @@
   },
   "scripts": {
     "test": "node --test --experimental-test-coverage test/*.test.js",
+    "syntax": "node src/funk.js syntax",
     "parse": "node src/funk.js parse",
     "analyze": "node src/funk.js analyze",
     "optimize": "node src/funk.js optimize",

@@ -99,7 +99,10 @@ export function booleanLiteral(value) {
 }
 
 export const numberType = Object.freeze({ kind: "NumberType", name: "number" });
-export const booleanType = Object.freeze({ kind: "BooleanType", name: "boolean" });
+export const booleanType = Object.freeze({
+  kind: "BooleanType",
+  name: "boolean"
+});
 export const stringType = Object.freeze({ kind: "StringType", name: "string" });
 export const voidType = Object.freeze({ kind: "VoidType", name: "void" });
 
@@ -120,7 +123,9 @@ export function functionType(paramTypes, returnType) {
 }
 
 export function sameType(left, right) {
-  return left.kind === right.kind && typeDescription(left) === typeDescription(right);
+  return (
+    left.kind === right.kind && typeDescription(left) === typeDescription(right)
+  );
 }
 
 export function canAssign(source, target) {

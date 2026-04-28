@@ -1,0 +1,8 @@
+encore;
+
+groove shout() -> void {
+  play("one more time");
+}
+
+shout();
+

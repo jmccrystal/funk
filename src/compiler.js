@@ -4,7 +4,16 @@ import { optimize } from "./optimizer.js";
 import { parse } from "./parser.js";
 
 export function compile(source, stage = "generate") {
-  if (stage !== "parse" && stage !== "analyze" && stage !== "optimize" && stage !== "generate") {
+  if (stage === "syntax") {
+    stage = "parse";
+  }
+
+  if (
+    stage !== "parse" &&
+    stage !== "analyze" &&
+    stage !== "optimize" &&
+    stage !== "generate"
+  ) {
     throw new Error("Unknown compiler stage " + stage + ".");
   }
 

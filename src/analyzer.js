@@ -92,7 +92,13 @@ class Analyzer {
     const entity = this.structs.get(statement.name);
     for (const field of statement.fields) {
       if (entity.fields.has(field.name)) {
-        this.fail("Field " + field.name + " is already defined in " + statement.name + ".");
+        this.fail(
+          "Field " +
+            field.name +
+            " is already defined in " +
+            statement.name +
+            "."
+        );
       }
       field.type = this.resolveType(field.type);
       if (field.type.kind === "VoidType") {
@@ -123,6 +129,8 @@ class Analyzer {
       this.analyzeExpression(statement.expression, null);
     } else if (statement.kind === "BlockStatement") {
       this.analyzeBlock(statement);
+    } else if (statement.kind === "EncoreStatement") {
+      return;
     }
   }
 
@@ -150,8 +158,17 @@ class Analyzer {
     }
 
     this.analyzeBlock(statement.body, false);
-    if (statement.returnType.kind !== "VoidType" && !this.blockAlwaysReturns(statement.body)) {
-      this.fail("Groove " + statement.name + " should return " + typeDescription(statement.returnType) + ".");
+    if (
+      statement.returnType.kind !== "VoidType" &&
+      !this.blockAlwaysReturns(statement.body)
+    ) {
+      this.fail(
+        "Groove " +
+          statement.name +
+          " should return " +
+          typeDescription(statement.returnType) +
+          "."
+      );
     }
     this.popScope();
     this.currentFunction = oldFunction;
@@ -240,7 +257,9 @@ class Analyzer {
     const returnType = this.currentFunction.returnType;
     if (!statement.expression) {
       if (returnType.kind !== "VoidType") {
-        this.fail("This groove should return " + typeDescription(returnType) + ".");
+        this.fail(
+          "This groove should return " + typeDescription(returnType) + "."
+        );
       }
       return;
     }
@@ -316,7 +335,10 @@ class Analyzer {
     }
 
     if (!baseType) {
-      expression.type = arrayType(anyType);
+      expression.type =
+        expectedType && expectedType.kind === "ArrayType"
+          ? expectedType
+          : arrayType(anyType);
     } else {
       expression.type = arrayType(baseType);
     }
@@ -341,7 +363,9 @@ class Analyzer {
     for (const field of expression.fields) {
       const fieldInfo = entity.fields.get(field.name);
       if (!fieldInfo) {
-        this.fail(expression.name + " does not have a field named " + field.name + ".");
+        this.fail(
+          expression.name + " does not have a field named " + field.name + "."
+        );
       }
       if (usedFields.has(field.name)) {
         this.fail("Field " + field.name + " is set twice.");
@@ -353,7 +377,9 @@ class Analyzer {
 
     for (const fieldInfo of entity.fields.values()) {
       if (!usedFields.has(fieldInfo.name)) {
-        this.fail("Missing field " + fieldInfo.name + " for " + expression.name + ".");
+        this.fail(
+          "Missing field " + fieldInfo.name + " for " + expression.name + "."
+        );
       }
     }
 
@@ -380,11 +406,25 @@ class Analyzer {
       this.checkAssignable(expression.right.type, booleanType);
       expression.type = booleanType;
     } else if (expression.op === "==" || expression.op === "!=") {
-      if (!canAssign(expression.left.type, expression.right.type) && !canAssign(expression.right.type, expression.left.type)) {
-        this.fail("Cannot compare " + typeDescription(expression.left.type) + " and " + typeDescription(expression.right.type) + ".");
+      if (
+        !canAssign(expression.left.type, expression.right.type) &&
+        !canAssign(expression.right.type, expression.left.type)
+      ) {
+        this.fail(
+          "Cannot compare " +
+            typeDescription(expression.left.type) +
+            " and " +
+            typeDescription(expression.right.type) +
+            "."
+        );
       }
       expression.type = booleanType;
-    } else if (expression.op === "<" || expression.op === "<=" || expression.op === ">" || expression.op === ">=") {
+    } else if (
+      expression.op === "<" ||
+      expression.op === "<=" ||
+      expression.op === ">" ||
+      expression.op === ">="
+    ) {
       this.checkAssignable(expression.left.type, numberType);
       this.checkAssignable(expression.right.type, numberType);
       expression.type = booleanType;
@@ -398,9 +438,15 @@ class Analyzer {
   }
 
   analyzePlusExpression(expression) {
-    if (sameType(expression.left.type, numberType) && sameType(expression.right.type, numberType)) {
+    if (
+      sameType(expression.left.type, numberType) &&
+      sameType(expression.right.type, numberType)
+    ) {
       expression.type = numberType;
-    } else if (sameType(expression.left.type, stringType) && sameType(expression.right.type, stringType)) {
+    } else if (
+      sameType(expression.left.type, stringType) &&
+      sameType(expression.right.type, stringType)
+    ) {
       expression.type = stringType;
     } else {
       this.fail("Operator + needs two numbers or two strings.");
@@ -415,7 +461,13 @@ class Analyzer {
 
     const paramTypes = expression.callee.type.paramTypes;
     if (expression.args.length !== paramTypes.length) {
-      this.fail("Expected " + paramTypes.length + " arguments but got " + expression.args.length + ".");
+      this.fail(
+        "Expected " +
+          paramTypes.length +
+          " arguments but got " +
+          expression.args.length +
+          "."
+      );
     }
 
     for (let i = 0; i < expression.args.length; i += 1) {
@@ -434,7 +486,12 @@ class Analyzer {
     const entity = this.structs.get(expression.object.type.name);
     const field = entity.fields.get(expression.field);
     if (!field) {
-      this.fail(expression.object.type.name + " does not have a field named " + expression.field + ".");
+      this.fail(
+        expression.object.type.name +
+          " does not have a field named " +
+          expression.field +
+          "."
+      );
     }
     expression.type = field.type;
   }
@@ -491,7 +548,13 @@ class Analyzer {
 
   checkAssignable(sourceType, targetType) {
     if (!canAssign(sourceType, targetType)) {
-      this.fail("Cannot assign " + typeDescription(sourceType) + " to " + typeDescription(targetType) + ".");
+      this.fail(
+        "Cannot assign " +
+          typeDescription(sourceType) +
+          " to " +
+          typeDescription(targetType) +
+          "."
+      );
     }
   }
 
@@ -537,7 +600,10 @@ class Analyzer {
       return this.blockAlwaysReturns(statement);
     }
     if (statement.kind === "IfStatement" && statement.alternate) {
-      return this.blockAlwaysReturns(statement.consequent) && this.blockAlwaysReturns(statement.alternate);
+      return (
+        this.blockAlwaysReturns(statement.consequent) &&
+        this.blockAlwaysReturns(statement.alternate)
+      );
     }
     return false;
   }
